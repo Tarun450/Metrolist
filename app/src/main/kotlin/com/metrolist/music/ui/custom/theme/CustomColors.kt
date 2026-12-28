@@ -1,86 +1,39 @@
 /**
- * MetroList Custom UI — Stage 2B
- * Custom color tokens for the Modern Obsidian & Emerald design system.
- *
- * These tokens define the visual palette established in STAGE_2A_STITCH_DESIGN_SPEC.md.
- * They are independent of MetroList's dynamic MaterialKolor theme and are used
- * exclusively by the custom UI layer (com.metrolist.music.ui.custom.*).
- *
- * Album artwork, artist imagery, and all content data are NEVER recolored by this system.
- * These tokens govern only the application's chrome (backgrounds, surfaces, text, controls).
+ * Metrolist Project (C) 2026
+ * Licensed under GPL-3.0 | See git history for contributors
  */
 
 package com.metrolist.music.ui.custom.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ---------------------------------------------------------------------------
-// Core backgrounds
-// ---------------------------------------------------------------------------
+// Trial 3 palette: near-black green-tinted surfaces, lime highlight. Token
+// names are kept from the earlier emerald design so existing call sites
+// recolor without edits.
 
-/** Primary screen canvas. Deep obsidian charcoal. */
-val CustomColorBackground = Color(0xFF0C0D11)
+val CustomColorBackground = Color(0xFF0A0F0D)
+val CustomColorSurfaceLowest = Color(0xFF0E1512)
+val CustomColorSurface = Color(0xFF131C1A)
+val CustomColorSurfaceHigh = Color(0xFF1A2622)
+val CustomColorSurfaceHighest = Color(0xFF223129)
 
-/** Nested section backgrounds; slightly lighter than canvas. */
-val CustomColorSurfaceLowest = Color(0xFF121419)
+/** Lime highlight: playing state, play button, progress, selected items. */
+val CustomColorPrimary = Color(0xFFB5E048)
+val CustomColorPrimaryPressed = Color(0xFF93BC33)
 
-/** Content cards, dialogs, carousels. */
-val CustomColorSurface = Color(0xFF16181F)
+/** Sage secondary: badges and quiet accents. */
+val CustomColorSecondary = Color(0xFF8FB996)
 
-/** Search bar fill, elevated sheets, floating mini-player surface. */
-val CustomColorSurfaceHigh = Color(0xFF1E212B)
+/** Amber tertiary: warnings and offline tags. */
+val CustomColorTertiary = Color(0xFFF5C344)
 
-/** Active filter pill containers, pressed/hovered list rows. */
-val CustomColorSurfaceHighest = Color(0xFF2A2D3A)
+val CustomColorTextPrimary = Color(0xFFF4F8F0)
+val CustomColorTextSecondary = Color(0xFF9FB3A8)
+val CustomColorTextMetadata = Color(0xFF7F9789)
+val CustomColorTextDisabled = Color(0xFF43534A)
 
-// ---------------------------------------------------------------------------
-// Brand / accent
-// ---------------------------------------------------------------------------
+val CustomColorDivider = Color(0xFF24352C)
 
-/** Signature emerald accent — active playback, slider, active nav items. */
-val CustomColorPrimary = Color(0xFF10B981)
-
-/** Pressed/hover state for primary emerald elements. */
-val CustomColorPrimaryPressed = Color(0xFF059669)
-
-/** Secondary indigo — badges, stats, verified labels. */
-val CustomColorSecondary = Color(0xFF818CF8)
-
-/** Tertiary amber — offline alerts, explicit tags, warnings. */
-val CustomColorTertiary = Color(0xFFF59E0B)
-
-// ---------------------------------------------------------------------------
-// Text
-// ---------------------------------------------------------------------------
-
-/** Primary text: track titles, screen headers, artist names. WCAG 18.2:1 vs background. */
-val CustomColorTextPrimary = Color(0xFFF8FAFC)
-
-/** Secondary text: subtitles, album years, search placeholders. WCAG 7.8:1 vs background. */
-val CustomColorTextSecondary = Color(0xFF94A3B8)
-
-/** Captions, durations, timestamps. Passes WCAG AA (4.6:1 vs background). */
-val CustomColorTextMetadata = Color(0xFF64748B)
-
-/** Disabled text and icon state. */
-val CustomColorTextDisabled = Color(0xFF3D4252)
-
-// ---------------------------------------------------------------------------
-// Structural
-// ---------------------------------------------------------------------------
-
-/** 1dp dividing lines between sections and list rows. */
-val CustomColorDivider = Color(0xFF242836)
-
-// ---------------------------------------------------------------------------
-// Semantic states
-// ---------------------------------------------------------------------------
-
-/** Error state: streaming failures, download errors. */
-val CustomColorError = Color(0xFFEF4444)
-
-/** Warning state: offline mode banner. Matches tertiary amber for cohesion. */
-val CustomColorWarning = Color(0xFFF59E0B)
-
-/** Success / confirmation state. */
-val CustomColorSuccess = Color(0xFF10B981)
+val CustomColorError = Color(0xFFF87171)
+val CustomColorWarning = Color(0xFFF5C344)
+val CustomColorSuccess = Color(0xFFB5E048)

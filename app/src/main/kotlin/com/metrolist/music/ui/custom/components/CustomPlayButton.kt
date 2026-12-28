@@ -1,18 +1,21 @@
 package com.metrolist.music.ui.custom.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ripple
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -22,7 +25,9 @@ import com.metrolist.music.R
 import com.metrolist.music.ui.custom.theme.CustomColorBackground
 import com.metrolist.music.ui.custom.theme.CustomColorPrimary
 import com.metrolist.music.ui.custom.theme.CustomColorPrimaryPressed
+import com.metrolist.music.ui.custom.theme.springClick
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CustomPlayButton(
     isPlaying: Boolean,
@@ -32,31 +37,28 @@ fun CustomPlayButton(
     enabled: Boolean = true,
 ) {
     val containerColor = if (enabled) CustomColorPrimary else CustomColorPrimaryPressed
-    val contentDescription = if (isPlaying) {
-        stringResource(R.string.pause)
-    } else {
-        stringResource(R.string.play)
-    }
+    val contentDescription = stringResource(if (isPlaying) R.string.pause else R.string.play)
+    val spec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
-            .clip(CircleShape)
-            .background(containerColor)
-            .clickable(
-                enabled = enabled,
-                role = Role.Button,
-                onClickLabel = contentDescription,
-                interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(bounded = true),
-                onClick = onClick,
-            ),
+            .springClick(shape = CircleShape, enabled = enabled, onClick = onClick)
+            .background(containerColor, CircleShape),
     ) {
-        Icon(
-            painter = painterResource(if (isPlaying) R.drawable.pause else R.drawable.play),
-            contentDescription = contentDescription,
-            tint = CustomColorBackground,
-            modifier = Modifier.size((size.value * 0.44f).dp),
-        )
+        AnimatedContent(
+            targetState = isPlaying,
+            transitionSpec = {
+                (fadeIn(spec) + scaleIn(spec)) togetherWith (fadeOut(spec) + scaleOut(spec))
+            },
+            label = "playPauseIcon",
+        ) { playing ->
+            Icon(
+                painter = painterResource(if (playing) R.drawable.pause else R.drawable.play),
+                contentDescription = contentDescription,
+                tint = CustomColorBackground,
+                modifier = Modifier.size((size.value * 0.44f).dp),
+            )
+        }
     }
 }

@@ -26,8 +26,10 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -106,6 +108,7 @@ import com.metrolist.music.ui.custom.theme.CustomColorSurface
 import com.metrolist.music.ui.custom.theme.CustomColorSurfaceHigh
 import com.metrolist.music.ui.custom.theme.CustomColorSurfaceHighest
 import com.metrolist.music.ui.custom.theme.CustomColorTextMetadata
+import com.metrolist.music.ui.custom.theme.reveal
 import com.metrolist.music.ui.menu.AlbumMenu
 import com.metrolist.music.ui.menu.ArtistMenu
 import com.metrolist.music.ui.menu.PlaylistMenu
@@ -586,11 +589,11 @@ fun LibraryMixScreen(
                         }
                     }
 
-                    items(
+                    itemsIndexed(
                         items = filteredItems,
-                        key = { it.id },
-                        contentType = { CONTENT_TYPE_PLAYLIST },
-                    ) { item ->
+                        key = { _, item -> item.id },
+                        contentType = { _, _ -> CONTENT_TYPE_PLAYLIST },
+                    ) { index, item ->
                         when (item) {
                             is Playlist -> {
                                 PlaylistListItem(
@@ -636,7 +639,7 @@ fun LibraryMixScreen(
                                                         )
                                                     }
                                                 },
-                                            ).animateItem(),
+                                            ).animateItem().reveal(index),
                                 )
                             }
 
@@ -691,7 +694,7 @@ fun LibraryMixScreen(
                                                     }
                                                 },
                                             )
-                                            .animateItem(),
+                                            .animateItem().reveal(index),
                                 )
                             }
 
@@ -733,7 +736,7 @@ fun LibraryMixScreen(
                                                         )
                                                     }
                                                 },
-                                            ).animateItem(),
+                                            ).animateItem().reveal(index),
                                 )
                             }
 
@@ -775,7 +778,7 @@ fun LibraryMixScreen(
                                                         )
                                                     }
                                                 },
-                                            ).animateItem(),
+                                            ).animateItem().reveal(index),
                                 )
                             }
                         }
@@ -942,11 +945,11 @@ fun LibraryMixScreen(
                         }
                     }
 
-                    items(
+                    itemsIndexed(
                         items = filteredItems,
-                        key = { it.id },
-                        contentType = { CONTENT_TYPE_PLAYLIST },
-                    ) { item ->
+                        key = { _, item -> item.id },
+                        contentType = { _, _ -> CONTENT_TYPE_PLAYLIST },
+                    ) { index, item ->
                         when (item) {
                             is Playlist -> {
                                 PlaylistGridItem(
@@ -975,7 +978,7 @@ fun LibraryMixScreen(
                                                         )
                                                     }
                                                 },
-                                            ).animateItem(),
+                                            ).animateItem().reveal(index),
                                 )
                             }
 
@@ -1014,7 +1017,7 @@ fun LibraryMixScreen(
                                                     }
                                                 },
                                             )
-                                            .animateItem(),
+                                            .animateItem().reveal(index),
                                 )
                             }
 
@@ -1039,7 +1042,7 @@ fun LibraryMixScreen(
                                                         )
                                                     }
                                                 },
-                                            ).animateItem(),
+                                            ).animateItem().reveal(index),
                                 )
                             }
 
@@ -1066,7 +1069,7 @@ fun LibraryMixScreen(
                                                         )
                                                     }
                                                 },
-                                            ).animateItem(),
+                                            ).animateItem().reveal(index),
                                 )
                             }
                         }

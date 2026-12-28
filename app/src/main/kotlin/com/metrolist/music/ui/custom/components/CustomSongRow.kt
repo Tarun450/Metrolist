@@ -1,5 +1,6 @@
 package com.metrolist.music.ui.custom.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
@@ -8,12 +9,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,11 +39,14 @@ import com.metrolist.music.ui.component.PlayingIndicator
 import com.metrolist.music.ui.custom.theme.CustomColorPrimary
 import com.metrolist.music.ui.custom.theme.CustomColorTextPrimary
 import com.metrolist.music.ui.custom.theme.CustomColorTextSecondary
+import com.metrolist.music.constants.ListItemHeight
 import com.metrolist.music.ui.custom.theme.CustomShapeSmall
+import com.metrolist.music.ui.custom.theme.pressScale
 import com.metrolist.music.ui.utils.resize
 import com.metrolist.music.utils.joinByBullet
 import com.metrolist.music.utils.makeTimeString
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CustomSongRow(
     title: String,
@@ -54,16 +60,23 @@ fun CustomSongRow(
     showLikeButton: Boolean = true,
     onLikeClick: (() -> Unit)? = null,
 ) {
-    val titleColor = if (isPlaying) CustomColorPrimary else CustomColorTextPrimary
+    val targetTitleColor = if (isPlaying) CustomColorPrimary else CustomColorTextPrimary
+    val titleColor by animateColorAsState(
+        targetValue = targetTitleColor,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "playingTitleColor",
+    )
+    val interactionSource = remember { MutableInteractionSource() }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
-            .height(64.dp)
+            .height(ListItemHeight)
+            .pressScale(interactionSource, pressedScale = 0.985f)
             .clickable(
                 role = Role.Button,
                 onClickLabel = title,
-                interactionSource = remember { MutableInteractionSource() },
+                interactionSource = interactionSource,
                 indication = ripple(bounded = true),
                 onClick = onPlayClick,
             )

@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -47,6 +48,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -91,6 +93,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -569,7 +574,7 @@ class MainActivity : FragmentActivity() {
             }
         }
 
-        val enableDynamicTheme by rememberPreference(DynamicThemeKey, defaultValue = true)
+        val enableDynamicTheme by rememberPreference(DynamicThemeKey, defaultValue = false)
         val enableHighRefreshRate by rememberPreference(EnableHighRefreshRateKey, defaultValue = true)
 
         LaunchedEffect(enableHighRefreshRate) {
@@ -839,8 +844,50 @@ class MainActivity : FragmentActivity() {
                         0.dp
                     }
 
+                // Bottom bars hide after a small downward scroll and return on upward scroll.
+                var barsVisible by remember { mutableStateOf(true) }
+                val barsScrollConnection =
+                    remember {
+                        object : NestedScrollConnection {
+                            private var downAccum = 0f
+                            private var upAccum = 0f
+
+                            override fun onPreScroll(
+                                available: Offset,
+                                source: NestedScrollSource,
+                            ): Offset {
+                                if (available.y < 0f) {
+                                    downAccum += -available.y
+                                    upAccum = 0f
+                                    if (downAccum > 56f) {
+                                        barsVisible = false
+                                        downAccum = 0f
+                                    }
+                                } else if (available.y > 0f) {
+                                    upAccum += available.y
+                                    downAccum = 0f
+                                    if (upAccum > 20f) {
+                                        barsVisible = true
+                                        upAccum = 0f
+                                    }
+                                }
+                                return Offset.Zero
+                            }
+                        }
+                    }
+                val miniPlayerHideOffset by animateDpAsState(
+                    targetValue =
+                        if (barsVisible) {
+                            0.dp
+                        } else {
+                            (if (showRail) 0.dp else navPadding) + MiniPlayerHeight + MiniPlayerBottomSpacing
+                        },
+                    animationSpec = NavigationBarAnimationSpec,
+                    label = "miniPlayerHideOffset",
+                )
+
                 val navigationBarHeight by animateDpAsState(
-                    targetValue = if (shouldShowNavigationBar && !showRail) NavigationBarHeight else 0.dp,
+                    targetValue = if (shouldShowNavigationBar && !showRail && barsVisible) NavigationBarHeight else 0.dp,
                     animationSpec = NavigationBarAnimationSpec,
                     label = "navBarHeight",
                 )
@@ -869,6 +916,7 @@ class MainActivity : FragmentActivity() {
                         playerBottomSheetState.isDismissed,
                         showRail,
                     ) {
+                        // Padding stays stable while bars hide/show so lists never relayout mid-scroll.
                         var bottom = bottomInset
                         if (shouldShowNavigationBar && !showRail) {
                             bottom += NavigationBarHeight
@@ -1153,6 +1201,7 @@ class MainActivity : FragmentActivity() {
                                         if (playerBottomSheetState.isExpanded) {
                                             playerBottomSheetState.collapseSoft()
                                         }
+                                        barsVisible = true
                                         if (isSelected) {
                                             val targetEntry =
                                                 try {
@@ -1209,6 +1258,15 @@ class MainActivity : FragmentActivity() {
                                         BottomSheetPlayer(
                                             state = playerBottomSheetState,
                                             navController = navController,
+                                            modifier =
+                                                Modifier.graphicsLayer {
+                                                    translationY =
+                                                        if (playerBottomSheetState.isExpanded) {
+                                                            0f
+                                                        } else {
+                                                            miniPlayerHideOffset.toPx()
+                                                        }
+                                                },
                                             pureBlack = pureBlack,
                                         )
                                     }
@@ -1271,6 +1329,15 @@ class MainActivity : FragmentActivity() {
                                         BottomSheetPlayer(
                                             state = playerBottomSheetState,
                                             navController = navController,
+                                            modifier =
+                                                Modifier.graphicsLayer {
+                                                    translationY =
+                                                        if (playerBottomSheetState.isExpanded) {
+                                                            0f
+                                                        } else {
+                                                            miniPlayerHideOffset.toPx()
+                                                        }
+                                                },
                                             pureBlack = pureBlack,
                                         )
                                     }
@@ -1294,7 +1361,8 @@ class MainActivity : FragmentActivity() {
                         modifier =
                             Modifier
                                 .fillMaxSize()
-                                .nestedScroll(topAppBarScrollBehavior.nestedScrollConnection),
+                                .nestedScroll(topAppBarScrollBehavior.nestedScrollConnection)
+                                .nestedScroll(barsScrollConnection),
                     ) {
                         Row(Modifier.fillMaxSize()) {
                             val onRailItemClick: (Screens, Boolean) -> Unit =
@@ -1340,7 +1408,17 @@ class MainActivity : FragmentActivity() {
                                     onHomeLongHold = { showAccountDialog = true },
                                 )
                             }
-                            Box(Modifier.weight(1f)) {
+                            Box(
+                                Modifier.weight(1f),
+                                contentAlignment = Alignment.TopCenter,
+                            ) {
+                                // Centered readable column on wide screens; full width on phones.
+                                Box(
+                                    Modifier
+                                        .fillMaxHeight()
+                                        .widthIn(max = 840.dp)
+                                        .fillMaxWidth(),
+                                ) {
                                 // NavHost with animations (Material 3 Expressive style)
                                 NavHost(
                                     navController = navController,
@@ -1354,7 +1432,10 @@ class MainActivity : FragmentActivity() {
                                         val currentRouteIndex = routeIndexMap[targetState.destination.route] ?: -1
                                         val previousRouteIndex = routeIndexMap[initialState.destination.route] ?: -1
 
-                                        if (currentRouteIndex == -1 || currentRouteIndex > previousRouteIndex) {
+                                        // Bottom-tab switches fade; detail pushes keep the slide.
+                                        if (currentRouteIndex != -1 && previousRouteIndex != -1) {
+                                            fadeIn(tween(180))
+                                        } else if (currentRouteIndex == -1 || currentRouteIndex > previousRouteIndex) {
                                             slideInHorizontally { it / 8 } + fadeIn(tween(200))
                                         } else {
                                             slideInHorizontally { -it / 8 } + fadeIn(tween(200))
@@ -1364,7 +1445,9 @@ class MainActivity : FragmentActivity() {
                                         val currentRouteIndex = routeIndexMap[initialState.destination.route] ?: -1
                                         val targetRouteIndex = routeIndexMap[targetState.destination.route] ?: -1
 
-                                        if (targetRouteIndex == -1 || targetRouteIndex > currentRouteIndex) {
+                                        if (currentRouteIndex != -1 && targetRouteIndex != -1) {
+                                            fadeOut(tween(180))
+                                        } else if (targetRouteIndex == -1 || targetRouteIndex > currentRouteIndex) {
                                             slideOutHorizontally { -it / 8 } + fadeOut(tween(200))
                                         } else {
                                             slideOutHorizontally { it / 8 } + fadeOut(tween(200))
@@ -1374,7 +1457,9 @@ class MainActivity : FragmentActivity() {
                                         val currentRouteIndex = routeIndexMap[targetState.destination.route] ?: -1
                                         val previousRouteIndex = routeIndexMap[initialState.destination.route] ?: -1
 
-                                        if (previousRouteIndex != -1 && previousRouteIndex < currentRouteIndex) {
+                                        if (currentRouteIndex != -1 && previousRouteIndex != -1) {
+                                            fadeIn(tween(180))
+                                        } else if (previousRouteIndex != -1 && previousRouteIndex < currentRouteIndex) {
                                             slideInHorizontally { it / 8 } + fadeIn(tween(200))
                                         } else {
                                             slideInHorizontally { -it / 8 } + fadeIn(tween(200))
@@ -1384,7 +1469,9 @@ class MainActivity : FragmentActivity() {
                                         val currentRouteIndex = routeIndexMap[initialState.destination.route] ?: -1
                                         val targetRouteIndex = routeIndexMap[targetState.destination.route] ?: -1
 
-                                        if (currentRouteIndex != -1 && currentRouteIndex < targetRouteIndex) {
+                                        if (currentRouteIndex != -1 && targetRouteIndex != -1) {
+                                            fadeOut(tween(180))
+                                        } else if (currentRouteIndex != -1 && currentRouteIndex < targetRouteIndex) {
                                             slideOutHorizontally { -it / 8 } + fadeOut(tween(200))
                                         } else {
                                             slideOutHorizontally { it / 8 } + fadeOut(tween(200))
@@ -1399,6 +1486,7 @@ class MainActivity : FragmentActivity() {
                                         activity = this@MainActivity,
                                         snackbarHostState = snackbarHostState,
                                     )
+                                }
                                 }
                             }
                         }

@@ -24,7 +24,8 @@
 package com.metrolist.music.ui.custom.theme
 
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
@@ -71,53 +72,50 @@ private val CustomDarkColorScheme = ColorScheme(
     surfaceContainer = CustomColorSurface,
     surfaceContainerHigh = CustomColorSurfaceHigh,
     surfaceContainerHighest = CustomColorSurfaceHighest,
-    surfaceContainerLow = CustomColorSurfaceLowest,
-    surfaceContainerLowest = CustomColorBackground,
+    surfaceContainerLow = Color(0xFF121A17),
+    surfaceContainerLowest = CustomColorSurfaceLowest,
 
     // Primary (Emerald)
     primary = CustomColorPrimary,
     onPrimary = CustomColorBackground,
-    primaryContainer = Color(0xFF064E3B),      // deep emerald container
-    onPrimaryContainer = Color(0xFFD1FAE5),    // light mint for text on container
-    inversePrimary = Color(0xFF059669),
+    primaryContainer = Color(0xFF2E3D0E),
+    onPrimaryContainer = Color(0xFFEAF7C3),
+    inversePrimary = CustomColorPrimary,
 
-    // Primary fixed roles (mapped from emerald tokens for dark-first scheme)
-    primaryFixed = Color(0xFFD1FAE5),          // lightest emerald — same as onPrimaryContainer
-    primaryFixedDim = Color(0xFF6EE7B7),       // mid emerald tint
+    primaryFixed = Color(0xFFDFF0A8),
+    primaryFixedDim = CustomColorPrimary,
     onPrimaryFixed = CustomColorBackground,
-    onPrimaryFixedVariant = Color(0xFF064E3B), // deep emerald container
+    onPrimaryFixedVariant = Color(0xFF2E3D0E),
 
-    // Secondary (Indigo)
+    // Secondary (sage)
     secondary = CustomColorSecondary,
     onSecondary = CustomColorBackground,
-    secondaryContainer = Color(0xFF1E1B4B),    // deep indigo container
-    onSecondaryContainer = Color(0xFFE0E7FF),
+    secondaryContainer = Color(0xFF223528),
+    onSecondaryContainer = Color(0xFFDDF0DD),
 
-    // Secondary fixed roles
-    secondaryFixed = Color(0xFFE0E7FF),        // lightest indigo — same as onSecondaryContainer
-    secondaryFixedDim = Color(0xFFA5B4FC),     // mid indigo tint
+    secondaryFixed = Color(0xFFDDF0DD),
+    secondaryFixedDim = CustomColorSecondary,
     onSecondaryFixed = CustomColorBackground,
-    onSecondaryFixedVariant = Color(0xFF1E1B4B),
+    onSecondaryFixedVariant = Color(0xFF223528),
 
-    // Tertiary (Amber)
+    // Tertiary (amber)
     tertiary = CustomColorTertiary,
     onTertiary = CustomColorBackground,
-    tertiaryContainer = Color(0xFF451A03),     // deep amber container
-    onTertiaryContainer = Color(0xFFFEF3C7),
+    tertiaryContainer = Color(0xFF3D2E05),
+    onTertiaryContainer = Color(0xFFFFE9A8),
 
-    // Tertiary fixed roles
-    tertiaryFixed = Color(0xFFFEF3C7),         // lightest amber — same as onTertiaryContainer
-    tertiaryFixedDim = Color(0xFFFBBF24),      // mid amber tint
+    tertiaryFixed = Color(0xFFFFE9A8),
+    tertiaryFixedDim = CustomColorTertiary,
     onTertiaryFixed = CustomColorBackground,
-    onTertiaryFixedVariant = Color(0xFF451A03),
+    onTertiaryFixedVariant = Color(0xFF3D2E05),
 
     // Structural
     outline = CustomColorDivider,
-    outlineVariant = Color(0xFF1A1D26),
+    outlineVariant = Color(0xFF1C2A23),
 
     // Error
     error = CustomColorError,
-    onError = Color(0xFF7F1D1D),
+    onError = Color(0xFF2A0B0B),
     errorContainer = Color(0xFF7F1D1D),
     onErrorContainer = Color(0xFFFEE2E2),
 
@@ -145,6 +143,7 @@ private val CustomDarkColorScheme = ColorScheme(
  *
  * Nesting: MetrolistTheme { ... CustomTheme { CustomHomeScreen() } ... }
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CustomTheme(
     content: @Composable () -> Unit,
@@ -152,10 +151,11 @@ fun CustomTheme(
     CompositionLocalProvider(
         LocalCustomSpacing provides CustomSpacing(),
     ) {
-        MaterialTheme(
+        MaterialExpressiveTheme(
             colorScheme = CustomDarkColorScheme,
             typography = CustomTypography,
             shapes = CustomShapes,
+            motionScheme = rememberAppMotionScheme(),
             content = content,
         )
     }

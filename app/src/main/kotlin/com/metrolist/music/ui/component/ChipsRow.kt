@@ -18,6 +18,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -57,6 +58,7 @@ import com.metrolist.music.ui.custom.theme.CustomColorBackground
 import com.metrolist.music.ui.custom.theme.CustomColorPrimary
 import com.metrolist.music.ui.custom.theme.CustomColorSurfaceHigh
 import com.metrolist.music.ui.custom.theme.CustomColorTextSecondary
+import com.metrolist.music.ui.custom.theme.pressScale
 import com.metrolist.music.ui.screens.OptionStats
 
 @Composable
@@ -77,9 +79,12 @@ fun <E> ChipsRow(
         Spacer(Modifier.width(12.dp))
 
         chips.forEach { (value, label) ->
+            val interactionSource = remember { MutableInteractionSource() }
             FilterChip(
                 label = { Text(label) },
                 selected = currentValue == value,
+                interactionSource = interactionSource,
+                modifier = Modifier.pressScale(interactionSource),
                 colors = FilterChipDefaults.filterChipColors(
                     containerColor = CustomColorSurfaceHigh,
                     labelColor = CustomColorTextSecondary,
@@ -198,9 +203,12 @@ fun <Int> ChoiceChipsRow(
                 chips.forEach { (value, label) ->
                     Spacer(Modifier.width(8.dp))
 
+                    val interactionSource = remember { MutableInteractionSource() }
                     FilterChip(
                         label = { Text(label) },
                         selected = currentValue == value,
+                        interactionSource = interactionSource,
+                        modifier = Modifier.pressScale(interactionSource),
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = CustomColorSurfaceHigh,
                             labelColor = CustomColorTextSecondary,

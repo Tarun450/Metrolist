@@ -1,6 +1,7 @@
 package com.metrolist.music.ui.custom.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -14,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,6 +30,7 @@ import com.metrolist.innertube.models.YTItem
 import com.metrolist.music.ui.custom.theme.CustomColorSurface
 import com.metrolist.music.ui.custom.theme.CustomColorTextPrimary
 import com.metrolist.music.ui.custom.theme.CustomColorTextSecondary
+import com.metrolist.music.ui.custom.theme.pressScale
 import com.metrolist.music.ui.utils.resize
 
 @Composable
@@ -38,14 +41,16 @@ fun QuickPickCard(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
     Surface(
+        onClick = onClick,
+        interactionSource = interactionSource,
         color = CustomColorSurface,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(16.dp),
         modifier = modifier
             .width(160.dp)
             .height(56.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick),
+            .pressScale(interactionSource),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -62,7 +67,7 @@ fun QuickPickCard(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(56.dp)
-                    .clip(RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp)),
+                    .clip(RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp)),
             )
             Column(
                 modifier = Modifier

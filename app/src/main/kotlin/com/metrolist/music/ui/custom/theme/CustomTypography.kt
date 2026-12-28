@@ -1,155 +1,70 @@
 /**
- * MetroList Custom UI — Stage 2B
- * Custom typography tokens for the Modern Obsidian & Emerald design system.
- *
- * Reference: STAGE_2A_STITCH_DESIGN_SPEC.md §5.
- *
- * DESIGN INTENT:
- *   - Headings / titles / actions: Plus Jakarta Sans (Bold 700, SemiBold 600)
- *   - Body / metadata / dense lists: Inter (Regular 400, SemiBold 600)
- *
- * BUNDLED FONTS:
- *   The project currently ships only `bbh_bartle_regular.ttf` in res/font/.
- *   To activate the designed typefaces, add the following TTF files to
- *   app/src/main/res/font/ WITHOUT modifying this file's structure:
- *
- *     res/font/plus_jakarta_sans_bold.ttf      (Plus Jakarta Sans Bold 700)
- *     res/font/plus_jakarta_sans_semibold.ttf  (Plus Jakarta Sans SemiBold 600)
- *     res/font/inter_semibold.ttf              (Inter SemiBold 600)
- *     res/font/inter_regular.ttf               (Inter Regular 400)
- *
- *   Then replace FontFamily.Default usages below with:
- *     FontFamily(Font(R.font.plus_jakarta_sans_bold, FontWeight.Bold))
- *     FontFamily(Font(R.font.inter_regular, FontWeight.Normal))
- *
- *   Until those files are added, the system default (Roboto) is used as
- *   a neutral fallback. Layout dimensions, sizes, and weights remain correct.
- *
- * NO new Gradle dependencies are required — this uses only
- * androidx.compose.ui:ui-text which is already in the project.
+ * Metrolist Project (C) 2026
+ * Licensed under GPL-3.0 | See git history for contributors
  */
 
 package com.metrolist.music.ui.custom.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
+import com.metrolist.music.R
 
-// ---------------------------------------------------------------------------
-// Font families
-// ---------------------------------------------------------------------------
+// Poppins (SIL OFL, google/fonts) bundled in res/font. One family everywhere;
+// sizes/weights below stay close to the Material 3 scale.
+val PoppinsFamily = FontFamily(
+    Font(R.font.poppins_regular, FontWeight.Normal),
+    Font(R.font.poppins_medium, FontWeight.Medium),
+    Font(R.font.poppins_semibold, FontWeight.SemiBold),
+    Font(R.font.poppins_bold, FontWeight.Bold),
+)
 
-/**
- * Display / heading family — intended for Plus Jakarta Sans.
- * Falls back to system default (Roboto) until TTF files are bundled.
- */
-private val DisplayFamily = FontFamily.Default
+private fun poppins(
+    weight: FontWeight,
+    size: Float,
+    line: Float,
+    spacing: TextUnit = 0.sp,
+) = TextStyle(
+    fontFamily = PoppinsFamily,
+    fontWeight = weight,
+    fontSize = size.sp,
+    lineHeight = line.sp,
+    letterSpacing = spacing,
+)
 
-/**
- * Body / metadata family — intended for Inter.
- * Falls back to system default (Roboto) until TTF files are bundled.
- */
-private val BodyFamily = FontFamily.Default
-
-// ---------------------------------------------------------------------------
-// Custom Typography — maps to Material 3 scale
-// ---------------------------------------------------------------------------
-
-/**
- * Custom typography for all screens rendered inside CustomTheme.
- *
- * Size | Weight | Usage
- * -----|--------|------
- * 32sp | Bold   | Display: artist hero titles, Wrapped banners
- * 24sp | Bold   | Headline: screen titles ("Your Library", "Search")
- * 20sp | SemiBold | Title large: album titles, full-player track title
- * 16sp | SemiBold | Title medium: section headers ("Jump Back In")
- * 15sp | SemiBold | Body bold: track titles in song rows, queue items
- * 13sp | Regular  | Body regular: artist names, album subtitles
- * 12sp | Medium   | Label: pill filter text, button labels
- * 11sp | Regular  | Caption: elapsed time, format tags (monospaced style)
- */
-val CustomTypography = Typography(
-    // 32sp Bold — artist hero banners, Wrapped headers
-    displayLarge = TextStyle(
-        fontFamily = DisplayFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 32.sp,
-        lineHeight = 40.sp,
-        letterSpacing = (-0.03).sp,
-    ),
-    // 24sp Bold — screen titles
-    headlineMedium = TextStyle(
-        fontFamily = DisplayFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 24.sp,
-        lineHeight = 32.sp,
-        letterSpacing = (-0.02).sp,
-    ),
-    // 20sp SemiBold — album titles, full-player track title
-    titleLarge = TextStyle(
-        fontFamily = DisplayFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 20.sp,
-        lineHeight = 28.sp,
-        letterSpacing = (-0.01).sp,
-    ),
-    // 16sp SemiBold — section headers
-    titleMedium = TextStyle(
-        fontFamily = DisplayFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp,
-        lineHeight = 22.sp,
-        letterSpacing = 0.sp,
-    ),
-    // 14sp Medium — sub-headers, secondary labels
-    titleSmall = TextStyle(
-        fontFamily = DisplayFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        letterSpacing = 0.sp,
-    ),
-    // 15sp SemiBold — song row track titles, queue items
-    bodyLarge = TextStyle(
-        fontFamily = BodyFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 15.sp,
-        lineHeight = 20.sp,
-        letterSpacing = 0.sp,
-    ),
-    // 13sp Regular — artist names, album subtitles
-    bodyMedium = TextStyle(
-        fontFamily = BodyFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 13.sp,
-        lineHeight = 18.sp,
-        letterSpacing = 0.sp,
-    ),
-    // 11sp Regular — captions, elapsed time
-    bodySmall = TextStyle(
-        fontFamily = BodyFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
-        letterSpacing = 0.04.sp,
-    ),
-    // 12sp Medium — pill filter chips, button labels
-    labelMedium = TextStyle(
-        fontFamily = DisplayFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.02.sp,
-    ),
-    // 11sp Regular — smallest captions
-    labelSmall = TextStyle(
-        fontFamily = BodyFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
-        letterSpacing = 0.04.sp,
-    ),
+val CustomTypography = Typography().copy(
+    displayLarge = poppins(FontWeight.Bold, 32f, 40f, (-0.03).sp),
+    displayMedium = poppins(FontWeight.Bold, 28f, 36f, (-0.02).sp),
+    displaySmall = poppins(FontWeight.SemiBold, 24f, 32f),
+    headlineLarge = poppins(FontWeight.Bold, 28f, 36f, (-0.02).sp),
+    headlineMedium = poppins(FontWeight.Bold, 24f, 32f, (-0.02).sp),
+    headlineSmall = poppins(FontWeight.SemiBold, 20f, 28f),
+    titleLarge = poppins(FontWeight.SemiBold, 20f, 28f, (-0.01).sp),
+    titleMedium = poppins(FontWeight.SemiBold, 16f, 22f),
+    titleSmall = poppins(FontWeight.Medium, 14f, 20f),
+    bodyLarge = poppins(FontWeight.SemiBold, 15f, 20f),
+    bodyMedium = poppins(FontWeight.Normal, 13f, 18f),
+    bodySmall = poppins(FontWeight.Normal, 11f, 14f, 0.04.sp),
+    labelLarge = poppins(FontWeight.Medium, 14f, 20f, 0.01.sp),
+    labelMedium = poppins(FontWeight.Medium, 12f, 16f, 0.02.sp),
+    labelSmall = poppins(FontWeight.Normal, 11f, 16f, 0.04.sp),
+    displayLargeEmphasized = poppins(FontWeight.Bold, 32f, 40f, (-0.03).sp),
+    displayMediumEmphasized = poppins(FontWeight.Bold, 28f, 36f, (-0.02).sp),
+    displaySmallEmphasized = poppins(FontWeight.Bold, 24f, 32f),
+    headlineLargeEmphasized = poppins(FontWeight.Bold, 28f, 36f, (-0.02).sp),
+    headlineMediumEmphasized = poppins(FontWeight.Bold, 24f, 32f, (-0.02).sp),
+    headlineSmallEmphasized = poppins(FontWeight.Bold, 20f, 28f),
+    titleLargeEmphasized = poppins(FontWeight.Bold, 20f, 28f, (-0.01).sp),
+    titleMediumEmphasized = poppins(FontWeight.SemiBold, 16f, 22f),
+    titleSmallEmphasized = poppins(FontWeight.Medium, 14f, 20f),
+    bodyLargeEmphasized = poppins(FontWeight.Bold, 15f, 20f),
+    bodyMediumEmphasized = poppins(FontWeight.Medium, 13f, 18f),
+    bodySmallEmphasized = poppins(FontWeight.Medium, 11f, 14f, 0.04.sp),
+    labelLargeEmphasized = poppins(FontWeight.SemiBold, 14f, 20f, 0.01.sp),
+    labelMediumEmphasized = poppins(FontWeight.SemiBold, 12f, 16f, 0.02.sp),
+    labelSmallEmphasized = poppins(FontWeight.Medium, 11f, 16f, 0.04.sp),
 )

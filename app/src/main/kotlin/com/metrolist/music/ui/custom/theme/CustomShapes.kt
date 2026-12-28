@@ -22,17 +22,17 @@ import androidx.compose.ui.unit.dp
 /** 0dp — full-width divider lines, bottom sheet backdrop edges. */
 val CustomShapeNone = RoundedCornerShape(0.dp)
 
-/** 6dp — album thumbnails in 48x48dp list rows. */
-val CustomShapeSmall = RoundedCornerShape(6.dp)
+/** 12dp — album thumbnails in 48x48dp list rows. */
+val CustomShapeSmall = RoundedCornerShape(12.dp)
 
-/** 8dp — album cards in carousels, large player artwork. */
-val CustomShapeMedium = RoundedCornerShape(8.dp)
+/** 16dp — album cards in carousels, large player artwork. */
+val CustomShapeMedium = RoundedCornerShape(16.dp)
 
-/** 12dp — quick-access grid cards, dialogs, mini-player surface. */
-val CustomShapeLarge = RoundedCornerShape(12.dp)
+/** 20dp — quick-access grid cards, dialogs, mini-player surface. */
+val CustomShapeLarge = RoundedCornerShape(20.dp)
 
-/** 16dp — top corners of draggable player sheet and queue drawer. */
-val CustomShapeSheet = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
+/** 24dp — top corners of draggable player sheet and queue drawer. */
+val CustomShapeSheet = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
 
 /** Pill shape — filter chips, search bar, play/pause buttons, follow button. */
 val CustomShapePill = RoundedCornerShape(percent = 50)
@@ -50,9 +50,9 @@ val CustomShapeCircle = CircleShape
  * when rendered inside CustomTheme.
  */
 val CustomShapes = Shapes(
-    extraSmall = CustomShapeSmall,   // 6dp — thumbnails
-    small = CustomShapeMedium,       // 8dp — cards
-    medium = CustomShapeLarge,       // 12dp — dialogs, mini-player
-    large = CustomShapeSheet,        // 16dp — bottom sheets
+    extraSmall = RoundedCornerShape(8.dp),
+    small = CustomShapeSmall,        // 12dp — thumbnails
+    medium = CustomShapeMedium,      // 16dp — cards
+    large = CustomShapeLarge,        // 20dp — dialogs, mini-player
     extraLarge = CustomShapePill,    // pill — chips, FABs
 )
