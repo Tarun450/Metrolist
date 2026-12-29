@@ -9,7 +9,9 @@ import android.app.LocaleManager
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.os.Build
+import android.provider.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocaleList
@@ -61,4 +63,13 @@ actual class ThemeColorExtractor {
 }
 
 @Composable
-internal actual fun rememberReducedMotion(): Boolean = false
+internal actual fun rememberReducedMotion(): Boolean {
+    val context = LocalContext.current
+    return remember(context) {
+        try {
+            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE) == 0f
+        } catch (_: Settings.SettingNotFoundException) {
+            false
+        }
+    }
+}

@@ -38,7 +38,7 @@ val ModernMiniPlayerHorizontalPadding = 12.dp
 val ModernMiniPlayerBottomSpacing = 6.dp
 val QueuePeekHeight = 64.dp
 
-val ListItemHeight = 64.dp
+val ListItemHeight = 72.dp
 val ListThumbnailSize = 48.dp
 val SmallGridThumbnailHeight = 104.dp
 val GridThumbnailHeight = 128.dp
@@ -65,7 +65,7 @@ fun gridCaptionHeight(largeText: Boolean): Dp =
         4.dp + titleStyle.lineHeight.toDp() + subtitleLineHeight.toDp() + GridCaptionSafeSpace
     }
 
-val ThumbnailCornerRadius = 4.dp
+val ThumbnailCornerRadius = 8.dp
 
 val WideNavigationRailExpandedWidth = 220.dp
 val WideNavigationRailCollapsedWidth = 96.dp
